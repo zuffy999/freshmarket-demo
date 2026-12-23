@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreshMarket — супермаркет з доставкою</title>
+  <meta name="description" content="Демо супермаркету: каталог, кошик і замовлення з доставкою.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ctext y=%2727%27 font-size=%2728%27%3E🥬%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "green"; } catch {}</script>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header__row">
+      <a class="logo" href="#top">Fresh<b>Market</b></a>
+      <nav class="nav">
+        <a href="#promo" data-i18n="navPromo">Акції</a>
+        <a href="#catalog" data-i18n="navCatalog">Каталог</a>
+        <a href="#delivery" data-i18n="navDelivery">Доставка</a>
+        <a href="#stores" data-i18n="navStores">Магазини</a>
+      </nav>
+      <div class="header__tools">
+        <details class="themes">
+          <summary aria-label="Тема" title="Тема"><span class="swatch"></span></summary>
+          <ul>
+            <li><button type="button" data-set-theme="green"><span class="swatch" style="--a:#14663a;--b:#ff8a3d"></span><span data-i18n="themeGreen">Зелена</span></button></li>
+            <li><button type="button" data-set-theme="blue"><span class="swatch" style="--a:#1d5fd1;--b:#ffffff"></span><span data-i18n="themeBlue">Блакитно-біла</span></button></li>
+            <li><button type="button" data-set-theme="dark"><span class="swatch" style="--a:#0d1a13;--b:#23804f"></span><span data-i18n="themeDark">Темно-зелена</span></button></li>
+          </ul>
+        </details>
+        <div class="lang">
+          <button class="lang__toggle" type="button" aria-expanded="false" aria-controls="lang-list" title="Мова / Language">
+            <span class="lang__current"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><path fill="#0057b7" d="M0 0h60v20H0z"/><path fill="#ffd700" d="M0 20h60v20H0z"/></svg><span>Українська</span></span>
+            <span class="lang__arrow" aria-hidden="true"></span>
+          </button>
+          <ul class="lang__list" id="lang-list" hidden>
+              <li><button type="button" data-lang="uk" lang="uk" aria-pressed="true"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><path fill="#0057b7" d="M0 0h60v20H0z"/><path fill="#ffd700" d="M0 20h60v20H0z"/></svg><span>Українська</span></button></li>
+              <li><button type="button" data-lang="en" lang="en" aria-pressed="false"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg><span>English</span></button></li>
+              <li><button type="button" data-lang="ru" lang="ru" aria-pressed="false"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#0039a6" d="M0 13.3h60v13.4H0z"/><path fill="#d52b1e" d="M0 26.7h60V40H0z"/></svg><span>Русский</span></button></li>
+          </ul>
+        </div>
+        <button class="cart-btn" type="button" id="cart-open" aria-label="Кошик"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg> <b id="cart-total">0 ₴</b></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero__card">
+          <img src="https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?crop=entropy&amp;cs=tinysrgb&amp;fit=crop&amp;fm=jpg&amp;q=75&amp;w=1800&amp;h=900&amp;ixid=M3wxMDE3MjIwfDB8MXxzZWFyY2h8Mnx8ZnJlc2glMjB2ZWdldGFibGVzJTIwZ3JvY2VyeSUyMGJhZ3xlbnwwfDB8fHwxNzk4MDU0NTAzfDI&amp;ixlib=rb-4.1.0" width="1800" height="900" alt="Паперові пакети з фруктами, овочами та хлібом">
+          <div class="hero__text">
+            <h1 data-i18n="heroTitle">Продукти з доставкою додому</h1>
+            <p data-i18n="heroText">Оберіть товари, вкажіть адресу, а ми зберемо і привеземо замовлення сьогодні.</p>
+            <a class="btn" href="#catalog" data-i18n="heroBtn">До каталогу</a>
+          </div>
+        </div>
+        <ul class="perks">
+          <li><b data-i18n="perk1">Доставка сьогодні</b><span data-i18n="perk1Text">Три зручні інтервали</span></li>
+          <li><b data-i18n="perk2">Безкоштовно від 800 ₴</b><span data-i18n="perk2Text">Інакше 60 ₴</span></li>
+          <li><b data-i18n="perk3">Зручна оплата</b><span data-i18n="perk3Text">Онлайн або при отриманні</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="promo">
+      <div class="wrap">
+        <h2 data-i18n="promoTitle">Акції тижня</h2>
+        <div class="grid" id="promo-list"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="catalog">
+      <div class="wrap">
+        <h2 data-i18n="catalogTitle">Каталог</h2>
+        <input class="search" id="search" type="search" placeholder="Пошук товару" aria-label="Пошук товару">
+        <div class="chips" id="categories"></div>
+        <div class="grid" id="product-list"></div>
+        <p id="empty" hidden data-i18n="empty">Нічого не знайдено.</p>
+      </div>
+    </section>
+
+    <section class="section" id="delivery">
+      <div class="wrap">
+        <h2 data-i18n="navDelivery">Доставка</h2>
+        <div class="info">
+          <div><h3 data-i18n="d1Title">Мінімальне замовлення</h3><p>300 ₴</p></div>
+          <div><h3 data-i18n="d2Title">Вартість доставки</h3><p data-i18n="d2Text">60 ₴, безкоштовно від 800 ₴</p></div>
+          <div><h3 data-i18n="d3Title">Оплата</h3><p data-i18n="d3Text">Карткою онлайн (демо) або при отриманні</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="stores">
+      <div class="wrap">
+        <h2 data-i18n="navStores">Магазини</h2>
+        <div class="info">
+          <div><h3 data-i18n="s1">вул. Прикладна, 1</h3><p>08:00–21:00</p></div>
+          <div><h3 data-i18n="s2">вул. Зразкова, 15</h3><p>08:00–22:00</p></div>
+          <div><h3 data-i18n="s3">просп. Демонстраційний, 7</h3><p>07:00–21:00</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p data-i18n="footer">FreshMarket — демонстраційний сайт. Назва, товари, ціни та адреси вигадані.</p>
+      <p class="credits">Photo: <a href="https://unsplash.com/@mrsmaria?utm_source=freshmarket_demo&amp;utm_medium=referral">Maria Lin Kim</a><span id="credits"></span> — <a href="https://unsplash.com/?utm_source=freshmarket_demo&amp;utm_medium=referral">Unsplash</a></p>
+    </div>
+  </footer>
+
+  <dialog class="cart" id="cart">
+    <div class="cart__head">
+      <h2 data-i18n="cartTitle">Ваш кошик</h2>
+      <button type="button" id="cart-close" class="close" aria-label="Закрити">✕</button>
+    </div>
+    <p id="cart-empty" data-i18n="cartEmpty">Кошик порожній.</p>
+    <ul id="cart-list"></ul>
+    <p class="summary" id="summary"></p>
+    <form id="order-form">
+      <label><span data-i18n="fName">Ім'я</span><input name="name" autocomplete="name" required maxlength="60"></label>
+      <label><span data-i18n="fPhone">Телефон</span><input name="phone" type="tel" autocomplete="tel" required placeholder="+380 00 000 00 00"></label>
+      <label><span data-i18n="fAddress">Адреса доставки</span><input name="address" autocomplete="street-address" required maxlength="200"></label>
+      <label><span data-i18n="fSlot">Час доставки</span><select name="slot"><option>10:00–13:00</option><option>13:00–16:00</option><option>16:00–19:00</option></select></label>
+      <label><span data-i18n="fComment">Коментар</span><input name="comment" maxlength="300"></label>
+      <label><span data-i18n="fPay">Оплата</span><select name="pay"><option value="cash" data-i18n="payCash">При отриманні</option><option value="card" data-i18n="payCard">Карткою онлайн (демо)</option></select></label>
+      <fieldset class="card" id="card" hidden disabled>
+        <label><span data-i18n="cardNumber">Номер картки</span><input id="card-number" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="19" required></label>
+        <div class="card__row">
+          <label><span data-i18n="cardExpiry">Термін дії</span><input id="card-expiry" inputmode="numeric" autocomplete="off" placeholder="MM/YY" maxlength="5" required></label>
+          <label>CVV<input id="card-cvv" type="password" inputmode="numeric" autocomplete="off" placeholder="000" maxlength="3" required></label>
+        </div>
+        <p class="note" data-i18n="cardNote">Це імітація: гроші не списуються, дані картки нікуди не надсилаються. Введіть будь-які цифри, не справжню картку.</p>
+      </fieldset>
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="note" data-i18n="fDemo">Це демо: замовлення надійде автору сайту. Не вводьте справжні дані.</p>
+      <button class="btn" type="submit" id="order-send" data-i18n="fSend">Замовити</button>
+      <p class="status" role="status" hidden></p>
+    </form>
+  </dialog>
+
+  <script src="catalog.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
